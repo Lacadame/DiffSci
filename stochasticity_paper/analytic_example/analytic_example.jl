@@ -1098,8 +1098,8 @@ let trimarker = BezierPath([MoveTo(0, 0), LineTo(0.5, -1), LineTo(-0.5, -1), Clo
             titlelayout = GridLayout(f[0, 1], halign = :left, tellwidth = false)
             Label(titlelayout[1, 1], L"Evolution in parameter space $(\mu,\,\sigma)$ with $\mu_0 = $ %$μ₀, $\sigma_0 = $ %$σ₀, $T = $ %$T (%$diffusion_schedule)", halign = :left, fontsize = 28)
             Label(titlelayout[2, 1], alignment_onlysign ?
-                L"with the contour levels of $H(\tilde{p}_T | \bar{p}_0)$; \;\; inset: $\mathrm{sign}\, r_e(\tau)$" :
-                L"with the contour levels of $H(\tilde{p}_T | \bar{p}_0)$; \;\; inset: $r_e(\tau)$", halign = :left, fontsize = 24)
+                L"with the contour levels of $H(\tilde{p}_T | \bar{p}_0)$; \;\; inset: $\mathrm{sign}\, r_e(\tau) = \mathrm{sign}\, \mathbb{E}_{\tilde{p}_\tau}[\epsilon_\tau \cdot \nabla\log(\tilde{p}_\tau/\bar{p}_\tau)]$" :
+                L"with the contour levels of $H(\tilde{p}_T | \bar{p}_0)$; \;\; inset: $r_e(\tau) = \mathbb{E}_{\tilde{p}_\tau}[\epsilon_\tau \cdot \nabla\log(\tilde{p}_\tau/\bar{p}_\tau)]$", halign = :left, fontsize = 24)
 
             lks = Any[γs..., 1]
             γrange = LinRange(0.0, 100.0, 100)
