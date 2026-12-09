@@ -134,3 +134,10 @@ external_repos/
 
 # Local paper notebooks; track their Jupytext .py sources instead
 /paper_odds/**/*.ipynb
+
+# the entire paper_conditions folder
+/paper_conditions/
+
+# the figures folders in stochasticity_paper
+/stochasticity_paper/analytic_example/figures/
+/stochasticity_paper/analytic_example/figures2/

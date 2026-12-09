@@ -1,6 +1,5 @@
-import json
+import logging
 import math
-import time
 
 import torch
 from torch import Tensor
@@ -413,25 +412,11 @@ class MixtureOfGaussiansDataset(AnalyticalDataset):
         self.means = means
         self.weights = weights/torch.sum(weights)  # We guarantee normalization
         self.scale = scale
-        # region agent log
-        with open("/home/ubuntu/repos/DiffSci/.cursor/debug-db569c.log", "a", encoding="utf-8") as _f:
-            _f.write(json.dumps({
-                "sessionId": "db569c",
-                "runId": "pre-fix",
-                "hypothesisId": "H1",
-                "location": "diffsci/data/toy_datasets.py:MixtureOfGaussiansDataset.__init__",
-                "message": "MoG init argument summary",
-                "data": {
-                    "num_samples": int(num_samples),
-                    "means_shape": list(means.shape),
-                    "weights_shape": list(weights.shape),
-                    "scale_type": str(type(scale)),
-                    "scale_dim": int(scale.dim()) if isinstance(scale, Tensor) else None,
-                    "scale_shape": list(scale.shape) if isinstance(scale, Tensor) else None
-                },
-                "timestamp": int(time.time() * 1000)
-            }) + "\n")
-        # endregion
+        logging.getLogger(__name__).debug(
+            "Gaussian mixture with %d samples, means %s, weights %s, scale %s",
+            num_samples, means.shape, weights.shape,
+            scale.shape if isinstance(scale, Tensor) else scale,
+        )
         super().__init__(num_samples)
 
     def sample(self
@@ -440,43 +425,13 @@ class MixtureOfGaussiansDataset(AnalyticalDataset):
                                     self.num_samples,
                                     replacement=True)
         means = self.means[indexes, ...]
-        # region agent log
-        with open("/home/ubuntu/repos/DiffSci/.cursor/debug-db569c.log", "a", encoding="utf-8") as _f:
-            _f.write(json.dumps({
-                "sessionId": "db569c",
-                "runId": "pre-fix",
-                "hypothesisId": "H2",
-                "location": "diffsci/data/toy_datasets.py:MixtureOfGaussiansDataset.sample",
-                "message": "MoG sample before scale branch",
-                "data": {
-                    "indexes_shape": list(indexes.shape),
-                    "means_shape": list(means.shape),
-                    "scale_is_float": isinstance(self.scale, float),
-                    "scale_type": str(type(self.scale)),
-                    "scale_dim": int(self.scale.dim()) if isinstance(self.scale, Tensor) else None,
-                    "scale_shape": list(self.scale.shape) if isinstance(self.scale, Tensor) else None
-                },
-                "timestamp": int(time.time() * 1000)
-            }) + "\n")
-        # endregion
+        logging.getLogger(__name__).debug(
+            "Sampling Gaussian mixture with index shape %s and means shape %s",
+            indexes.shape, means.shape,
+        )
         if isinstance(self.scale, float):
             scale = self.scale
         else:
-            # region agent log
-            with open("/home/ubuntu/repos/DiffSci/.cursor/debug-db569c.log", "a", encoding="utf-8") as _f:
-                _f.write(json.dumps({
-                    "sessionId": "db569c",
-                    "runId": "pre-fix",
-                    "hypothesisId": "H3",
-                    "location": "diffsci/data/toy_datasets.py:MixtureOfGaussiansDataset.sample",
-                    "message": "MoG sample taking tensor scale branch",
-                    "data": {
-                        "about_to_index_scale": True,
-                        "scale_dim": int(self.scale.dim()) if isinstance(self.scale, Tensor) else None
-                    },
-                    "timestamp": int(time.time() * 1000)
-                }) + "\n")
-            # endregion
             scale = self.scale[indexes].unsqueeze(-1)
         noise = scale * torch.randn_like(means)
         return means + noise
